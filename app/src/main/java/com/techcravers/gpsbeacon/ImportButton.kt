@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import java.io.File
-import java.io.FileReader
 
 @Composable
 fun ImportButton(context: Context, onImported: (List<LocationItem>) -> Unit) {
@@ -23,7 +22,8 @@ fun ImportButton(context: Context, onImported: (List<LocationItem>) -> Unit) {
         .padding(8.dp)
         .clickable {
             val importedHistory = importLocationHistory(context)
-            onImported(importedHistory)
+            // Keep the current list when there is nothing to import
+            if (importedHistory.isNotEmpty()) onImported(importedHistory)
         }
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
@@ -38,28 +38,6 @@ fun ImportButton(context: Context, onImported: (List<LocationItem>) -> Unit) {
 }
 
 fun importLocationHistory(context: Context): List<LocationItem> {
-    val fileName = "location_history.csv"
-    val filePath = File(context.getExternalFilesDir(null), fileName)
-    val locationHistory = mutableListOf<LocationItem>()
-
-    if (filePath.exists()) {
-        val csvReader = FileReader(filePath)
-        val lines = csvReader.readLines()
-
-        for (line in lines.drop(1)) { // Skip header line
-            val columns = line.split(",")
-            if (columns.size >= 5) {
-                val id = columns[0].toInt()
-                val location = columns[1]
-                val latitude = columns[2].toDouble()
-                val longitude = columns[3].toDouble()
-                val altitude = columns[4].toDouble()
-                locationHistory.add(LocationItem(id, location, latitude, longitude, altitude))
-            }
-        }
-
-        csvReader.close()
-    }
-
-    return locationHistory
+    val file = File(context.getExternalFilesDir(null), "location_history.csv")
+    return if (file.exists()) parseLocations(file.readText()) else emptyList()
 }

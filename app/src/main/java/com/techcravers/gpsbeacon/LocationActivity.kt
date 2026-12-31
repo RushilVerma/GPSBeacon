@@ -61,6 +61,7 @@ class LocationActivity : ComponentActivity() {
                         ExportButton(context = LocalContext.current, locationHistory = history, wifiNetworks = wifiDetails)
                         ImportButton(context = applicationContext) { importedHistory ->
                             history.clear()
+                            selectedLocations.clear()
                             history.addAll(importedHistory)
                         }
                         LocationDisplay(fusedLocationClient = fusedLocationClient, context = applicationContext, locationState = currentLocation)

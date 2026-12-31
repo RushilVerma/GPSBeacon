@@ -7,7 +7,7 @@ were seen.
 Built with Kotlin and Jetpack Compose.
 
 **Status:** prototype. The core works from the Location tab; see [Known issues](#known-issues)
-before installing it.
+before relying on it.
 
 ## Features
 
@@ -17,6 +17,7 @@ before installing it.
 - **Live position:** the current reading refreshes every second.
 - **Wi-Fi list:** nearby networks with signal strength and the position where each was recorded.
 - **Export:** share the beacons and Wi-Fi list as a CSV file through any app on the phone.
+- **Import:** bring back the beacons from the last export.
 - **Accelerometer:** live X, Y and Z readings.
 
 ## How it works
@@ -36,7 +37,7 @@ The code is in `app/src/main/java/com/techcravers/gpsbeacon/`:
 | `LocationButton.kt`, `LocationCard.kt` | Save a beacon; show the live position |
 | `LocationList.kt`, `ShowDirection.kt` | Select beacons; compare two of them |
 | `WifiList.kt` | Scan results and where each network was seen |
-| `ExportButton.kt`, `ImportButton.kt` | CSV export and import |
+| `ExportButton.kt`, `ImportButton.kt`, `LocationCsv.kt` | CSV export and import |
 | `AccelerometerActivity.kt` | Sensor readings |
 
 ## Build and run
@@ -58,6 +59,12 @@ Then:
 3. Move somewhere else and save another.
 4. Tap both in the list to compare them.
 
+## Test
+
+```bash
+./gradlew testDebugUnitTest
+```
+
 ## Permissions
 
 | Permission | Used for |
@@ -69,11 +76,10 @@ The app does not request internet access. Data leaves the phone only when you sh
 
 ## Known issues
 
-- **Import does not work.** It expects a name column that export does not write, so importing an
-  exported file crashes the app.
+- Import reads only the last file this app exported on the same phone; you cannot choose a file.
 - Beacons are kept in memory only and are lost when the screen closes.
 - Positions can be out of date, because the app reads the last known location and does not request
   a new one.
 - Compass points are rounded down, so a bearing of 44° shows as N, not NE.
 - The accelerometer's "Total Distance" includes gravity, so it is not a real distance.
-- There are no tests beyond the Android Studio templates.
+- Only the CSV code has tests; the screens do not.

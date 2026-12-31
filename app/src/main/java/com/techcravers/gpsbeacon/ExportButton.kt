@@ -18,7 +18,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat.startActivity
 import java.io.File
-import java.io.FileWriter
 import androidx.core.content.FileProvider
 
 data class LocationItem(
@@ -59,26 +58,7 @@ fun exportLocationHistory(context: Context, locationHistory: List<LocationItem>,
     val filePath = File(context.getExternalFilesDir(null), fileName)
     Log.d("GPSBeacon", "exportLocationHistory: Export Path $filePath")
     try {
-        val csvWriter = FileWriter(filePath)
-
-        // Write header for location data
-        csvWriter.append("ID,Latitude,Longitude,Altitude\n")
-
-        // Write location data
-        for (locationItem in locationHistory) {
-            csvWriter.append("${locationItem.id},${locationItem.latitude},${locationItem.longitude},${locationItem.altitude}\n")
-        }
-
-        // Write header for Wi-Fi data
-        csvWriter.append("\nSSID,RSSI,Latitude,Longitude,Altitude\n")
-
-        // Write Wi-Fi data
-        for (wifiNetwork in wifiNetworks) {
-            csvWriter.append("${wifiNetwork.ssid},${wifiNetwork.rssi},${wifiNetwork.location.latitude},${wifiNetwork.location.longitude},${wifiNetwork.location.altitude}\n")
-        }
-
-        csvWriter.flush()
-        csvWriter.close()
+        filePath.writeText(toCsv(locationHistory, wifiNetworks))
 
         // Share the CSV file
         val fileUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", filePath)

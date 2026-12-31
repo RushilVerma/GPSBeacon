@@ -88,10 +88,12 @@ fun RefreshWifiNetworkList(
             val networks = scanWifiNetworks(context, wifiManager)
             val topNetworks = networks.sortedByDescending { it.level }
             topNetworks.forEach { network ->
-                val existingNetwork = wifiDetails.find { it.ssid == network.SSID }
-                if (existingNetwork != null) {
+                val index = wifiDetails.indexOfFirst { it.ssid == network.SSID }
+                if (index >= 0) {
+                    val existingNetwork = wifiDetails[index]
                     if (existingNetwork.location.id == -1 || existingNetwork.rssi < network.level) {
-                        existingNetwork.location = currentLocation.value // Update location
+                        // Replace the item: changing it in place would not redraw the row
+                        wifiDetails[index] = existingNetwork.copy(location = currentLocation.value)
                     }
                 } else {
                     wifiDetails.add(

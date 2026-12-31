@@ -31,7 +31,7 @@ data class LocationItem(
 data class WifiNetworkItem(
     val ssid: String,
     val rssi: Int,
-    var location: LocationItem
+    val location: LocationItem
 )
 @Composable
 fun ExportButton(context: Context, locationHistory: List<LocationItem>, wifiNetworks: List<WifiNetworkItem>) {

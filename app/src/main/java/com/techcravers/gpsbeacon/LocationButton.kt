@@ -3,7 +3,6 @@ package com.techcravers.gpsbeacon
 import android.Manifest
 import android.content.pm.PackageManager
 import android.location.Location
-import androidx.activity.ComponentActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -24,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.tasks.Task
@@ -34,6 +32,7 @@ import com.google.android.gms.tasks.Task
 @Composable
 fun LocationButton(
     fusedLocationClient: FusedLocationProviderClient,
+    onPermissionNeeded: () -> Unit,
     onLocationSaved: (String, Double, Double, Double) -> Unit
 ) {
     val context = LocalContext.current
@@ -62,11 +61,7 @@ fun LocationButton(
                     }
                 }
             } else {
-                ActivityCompat.requestPermissions(
-                    context as ComponentActivity,
-                    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
-                    MainActivity.PERMISSION_REQUEST_CODE
-                )
+                onPermissionNeeded()
             }
         }
     ) {

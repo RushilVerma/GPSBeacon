@@ -53,8 +53,8 @@ connected:
 
 Then:
 
-1. Allow precise location for GPSBeacon in the phone's app settings, and turn location on.
-2. Open the **Location** tab and tap **Add X** to save a beacon.
+1. Open the **Location** tab, allow precise location, and turn location on if it is off.
+2. Tap **Add X** to save a beacon.
 3. Move somewhere else and save another.
 4. Tap both in the list to compare them.
 
@@ -69,8 +69,6 @@ The app does not request internet access. Data leaves the phone only when you sh
 
 ## Known issues
 
-- **Opening the Location tab without location permission crashes the app.** Allow it in the phone's
-  settings first.
 - **Import does not work.** It expects a name column that export does not write, so importing an
   exported file crashes the app.
 - Beacons are kept in memory only and are lost when the screen closes.

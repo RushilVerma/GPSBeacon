@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.net.wifi.ScanResult
 import android.net.wifi.WifiManager
-import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -113,12 +112,8 @@ fun RefreshWifiNetworkList(
 fun scanWifiNetworks(context: Context, wifiManager: WifiManager?): List<ScanResult> {
     val permissionsGranted = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
     if (!permissionsGranted) {
-        // Request location permission if not granted
-        ActivityCompat.requestPermissions(context as ComponentActivity, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), PERMISSION_REQUEST_CODE)
-        return emptyList()
+        return emptyList() // LocationActivity asks for the permission
     }
 
     return wifiManager?.scanResults ?: emptyList()
 }
-
-private const val PERMISSION_REQUEST_CODE = 111 // Define your own request code

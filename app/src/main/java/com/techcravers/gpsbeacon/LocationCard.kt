@@ -3,7 +3,6 @@ package com.techcravers.gpsbeacon
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
-import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Card
@@ -12,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.tasks.Task
@@ -80,10 +78,8 @@ private fun refreshLocation(
             }
         }
     } else {
-        ActivityCompat.requestPermissions(
-            context as ComponentActivity,
-            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
-            MainActivity.PERMISSION_REQUEST_CODE
+        onLocationFetched(
+            LocationItem(-1, "Allow precise location: tap Add X, or use the phone's app settings", 0.0, 0.0, 0.0)
         )
     }
 }

@@ -7,6 +7,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlin.math.*
 
+private val compassPoints = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+
+/** The nearest of 8 compass points to a bearing from -180 to 360 degrees. */
+fun compassPoint(bearingDegrees: Double): String =
+    compassPoints[(((bearingDegrees + 360) % 360 + 22.5) / 45).toInt() % 8]
+
 @Composable
 fun ShowDifference(selectedLocations: List<LocationItem>) {
     val difference = if (selectedLocations.size == 2) {
@@ -33,9 +39,7 @@ fun ShowDifference(selectedLocations: List<LocationItem>) {
         val bearing = atan2(y, x)
         val bearingDegrees = Math.toDegrees(bearing)
 
-        val compassDirections = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
-        val index = ((bearingDegrees + 360) % 360 / 45).toInt()
-        val direction = compassDirections[index]
+        val direction = compassPoint(bearingDegrees)
 
         "Direction: ${"%.4f".format(distance)} m $direction, Height : $heightDifference m"
     } else {

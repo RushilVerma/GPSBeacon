@@ -26,7 +26,7 @@ before relying on it.
 |---|---|
 | Position | Last known location from Google Play services (`FusedLocationProviderClient`) |
 | Distance | Haversine formula, with an Earth radius of 6,371 km |
-| Direction | Initial bearing, shown as one of 8 compass points |
+| Direction | Initial bearing, shown as the nearest of 8 compass points |
 | Export | CSV in the app's own storage, shared through `FileProvider` |
 
 The code is in `app/src/main/java/com/techcravers/gpsbeacon/`:
@@ -80,6 +80,5 @@ The app does not request internet access. Data leaves the phone only when you sh
 - Beacons are kept in memory only and are lost when the screen closes.
 - Positions can be out of date, because the app reads the last known location and does not request
   a new one.
-- Compass points are rounded down, so a bearing of 44° shows as N, not NE.
 - The accelerometer's "Total Distance" includes gravity, so it is not a real distance.
-- Only the CSV code has tests; the screens do not.
+- Only the CSV and compass code have tests; the screens do not.
